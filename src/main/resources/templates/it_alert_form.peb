@@ -1,0 +1,48 @@
+{% extends "base.peb" %}
+{% block title %}Post an outage alert{% endblock %}
+{% block content %}
+<p><a href="/it">← Dashboard</a></p>
+<div class="grid-2 wide-left">
+  <section class="card">
+    <h1>Post an outage alert</h1>
+    {% include "errors.peb" %}
+    <form method="post" action="/it/alerts" class="stack">
+      <label for="title">Alert title</label>
+      <input id="title" name="title" value="{{ form.title }}" maxlength="100" placeholder="e.g. Wi-Fi down in the Bragg Building" required>
+      <div class="grid-2 tight">
+        <div>
+          <label for="service">Affected service</label>
+          <select id="service" name="service">{% for s in services %}<option {% if form.service == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+        </div>
+        <div>
+          <label for="guideId">Link a help guide (optional)</label>
+          <select id="guideId" name="guideId"><option value="">None</option>{% for g in guides %}<option value="{{ g.id }}" {% if form.guideId == g.id %}selected{% endif %}>{{ g.title }}</option>{% endfor %}</select>
+        </div>
+      </div>
+      <fieldset>
+        <legend>Severity</legend>
+        <div class="inline-options">
+          {% for s in severities %}<label><input type="radio" name="severity" value="{{ s }}" {% if form.severity == s %}checked{% endif %}> {{ s }}</label>{% endfor %}
+        </div>
+      </fieldset>
+      <label for="message">Message to users</label>
+      <textarea id="message" name="message" rows="4" maxlength="500" placeholder="What is affected, what users should do, when it will be fixed" required>{{ form.message }}</textarea>
+      <fieldset>
+        <legend>Who sees it</legend>
+        <div class="inline-options">
+          {% for a in audiences %}<label><input type="radio" name="audience" value="{{ a.value }}" {% if form.audience == a.value %}checked{% endif %}> {{ a.label }}</label>{% endfor %}
+        </div>
+      </fieldset>
+      <div class="row-actions">
+        <button class="btn" type="submit">Publish now</button>
+        <a class="btn secondary" href="/it">Cancel</a>
+      </div>
+    </form>
+  </section>
+  <aside class="card preview">
+    <p class="eyebrow">Where it appears</p>
+    <div class="alert-banner sev-outage"><strong>Outage: [Alert title]</strong><span>[Message to users]</span></div>
+    <p class="muted small">The alert shows as a banner at the top of the home page for everyone you choose, straight away, until you end it from the dashboard.</p>
+  </aside>
+</div>
+{% endblock %}

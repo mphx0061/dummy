@@ -1,0 +1,12 @@
+{% extends "base.peb" %}
+{% block title %}{{ guide.title }}{% endblock %}
+{% block content %}
+<p><a href="/guides">← All help guides</a></p>
+<section class="card narrow">
+  <span class="tag">{{ guide.category }}</span>
+  <h1>{{ guide.title }}</h1>
+  <p class="muted">{{ guide.summary }}</p>
+  <ol class="steps">{% for step in guide.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  <p>Still stuck? Contact the IT Service Desk.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.peb" %}
+{% block title %}My week{% endblock %}
+{% block content %}
+<h1>My week</h1>
+
+{% for c in clashes %}
+<div class="clash-banner" role="alert"><span class="tag clash">Clash</span> {{ c }}</div>
+{% endfor %}
+
+<div class="legend" aria-label="Key">
+  <span><i class="swatch" style="background: #1E3A5F"></i> Class</span>
+  <span><i class="swatch changed-swatch"></i> Changed class</span>
+  <span><i class="swatch clash-swatch"></i> Clash</span>
+  <span class="muted small">Your own events use the colour you picked.</span>
+</div>
+
+<div class="week-scroll">
+  <div class="week" style="--hour: {{ hourHeight }}px">
+    <div class="hours" style="height: {{ gridHeight }}px">
+      {% for h in hours %}<div class="hour-label">{{ h }}</div>{% endfor %}
+    </div>
+    {% for col in columns %}
+    <div class="day">
+      <h2 class="day-name">{{ col.name }}</h2>
+      <div class="day-body" style="height: {{ gridHeight }}px">
+        {% for item in col.items %}
+        <div class="block {% if item.lecture %}lecture{% else %}personal{% endif %} {% if item.changed %}changed{% endif %} {% if item.clash %}clash{% endif %}"
+             style="top: {{ item.top }}px; height: {{ item.height }}px; --c: {{ item.colour }}">
+          <strong>{{ item.title }}</strong>
+          <span>{{ item.timeText }}</span>
+          <span>{{ item.subtitle }}</span>
+          {% if item.changed %}<span class="tag changed">Changed</span>{% endif %}
+          {% if item.clash %}<span class="tag clash">Clash</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Add a shift or personal event</h2>
+    {% include "errors.peb" %}
+    <form method="post" action="/timetable/events" class="stack">
+      <label for="title">Name</label>
+      <input id="title" name="title" value="{{ form.title }}" placeholder="e.g. Café shift, school run" maxlength="60" required>
+      <div class="grid-3">
+        <div>
+          <label for="day">Day</label>
+          <select id="day" name="day">{% for d in days %}<option value="{{ d.value }}" {% if form.day == d.value %}selected{% endif %}>{{ d.label }}</option>{% endfor %}</select>
+        </div>
+        <div>
+          <label for="start">Start</label>
+          <input id="start" name="start" type="time" value="{{ form.start }}" min="08:00" max="19:00" required>
+        </div>
+        <div>
+          <label for="end">End</label>
+          <input id="end" name="end" type="time" value="{{ form.end }}" min="08:00" max="19:00" required>
+        </div>
+      </div>
+      <div class="grid-2 tight">
+        <div>
+          <label for="tag">Tag</label>
+          <select id="tag" name="tag">{% for t in tags %}<option {% if form.tag == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+        </div>
+        <fieldset>
+          <legend>Colour</legend>
+          <div class="colour-picks">
+            {% for c in colours %}
+            <label class="colour-pick"><input type="radio" name="colour" value="{{ c.value }}" {% if form.colour == c.value or (form.colour is empty and loop.first) %}checked{% endif %}><i class="swatch" style="background: {{ c.value }}"></i><span class="sr-only">{{ c.label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+      <button class="btn" type="submit">Add to my week</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>My events</h2>
+    {% for e in events %}
+      <div class="list-row">
+        <i class="swatch" style="background: {{ e.colour }}"></i>
+        <span class="grow"><strong>{{ e.title }}</strong> · {{ e.tag }}<br><span class="muted small">{{ e.dayName }} {{ e.timeText }}</span></span>
+        <form method="post" action="/timetable/events/{{ e.id }}/delete"><button class="link-btn" type="submit">Delete<span class="sr-only"> {{ e.title }}</span></button></form>
+      </div>
+    {% else %}
+      <p class="muted">You haven't added any shifts or events yet.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

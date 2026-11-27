@@ -1,0 +1,56 @@
+{% extends "base.peb" %}
+{% block title %}IT Services dashboard{% endblock %}
+{% block content %}
+<div class="title-row">
+  <h1>IT Services dashboard</h1>
+  <div class="row-actions">
+    <a class="btn secondary" href="/it/guides/new">+ New help guide</a>
+    <a class="btn" href="/it/alerts/new">+ Post outage alert</a>
+  </div>
+</div>
+{% if flash is not null %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+
+<div class="stats">
+  <div class="card stat"><span class="muted">Active alerts</span><strong>{{ activeAlerts | length }}</strong></div>
+  <div class="card stat"><span class="muted">Published help guides</span><strong>{{ guides | length }}</strong></div>
+</div>
+
+<section class="card">
+  <h2>Active alerts</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Title</th><th scope="col">Service</th><th scope="col">Severity</th><th scope="col">Shown to</th><th scope="col">Posted</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+    {% for a in activeAlerts %}
+      <tr>
+        <td>{{ a.title }}</td><td>{{ a.service }}</td><td><span class="tag sev-{{ a.severity | lower }}">{{ a.severity }}</span></td>
+        <td>{{ a.audience }}</td><td>{{ a.postedText }}</td>
+        <td><form method="post" action="/it/alerts/{{ a.id }}/end"><button class="link-btn" type="submit">End now<span class="sr-only"> – {{ a.title }}</span></button></form></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No active alerts.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Help guides</h2>
+    {% for g in guides %}
+      <div class="list-row"><span class="grow">{{ g.title }} <span class="muted small">· {{ g.category }}</span></span><a href="/guides/{{ g.id }}">View</a></div>
+    {% else %}
+      <p class="muted">No guides yet.</p>
+    {% endfor %}
+  </section>
+  <section class="card">
+    <h2>Recently ended alerts</h2>
+    {% for a in pastAlerts %}
+      <div class="list-row"><span class="grow">{{ a.title }}</span><span class="muted small">{{ a.postedText }}</span></div>
+    {% else %}
+      <p class="muted">None yet.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.peb" %}
+{% block title %}Find a room{% endblock %}
+{% block content %}
+<h1>Find a room</h1>
+<form method="get" action="/rooms" class="search" role="search">
+  <label for="q" class="sr-only">Room name or code</label>
+  <input id="q" name="q" value="{{ q }}" placeholder="Room name, code or building, e.g. LT17 or Bragg">
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="grid-2">
+  <section class="card">
+    {% if searched %}
+      <h2>{{ results | length }} result{% if (results | length) != 1 %}s{% endif %}</h2>
+      {% for r in results %}
+        <a class="result {% if selected is not null and selected.code == r.code %}selected{% endif %}" href="/rooms?q={{ q | urlencode }}&amp;room={{ r.code }}">
+          <strong>{{ r.code }} · {{ r.name }}</strong>
+          <span>{{ r.signName }} · {{ r.floor }}</span>
+        </a>
+      {% else %}
+        <p class="muted">No rooms match “{{ q }}”. Try the building name or part of the code.</p>
+      {% endfor %}
+    {% else %}
+      <p class="muted">Search for any room, including rooms that aren't on your timetable.</p>
+    {% endif %}
+  </section>
+
+  {% if selected is not null %}
+  <section class="card">
+    <h2>{{ selected.name }}</h2>
+    <p><span class="muted">Building (as on the sign):</span> <strong>{{ selected.signName }}</strong></p>
+    <p><span class="muted">Full name:</span> {{ selected.building }} · {{ selected.floor }}</p>
+    <h3>Walking directions from the Parkinson Court bus stop</h3>
+    <ol class="steps">
+      {% for step in selected.directions %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

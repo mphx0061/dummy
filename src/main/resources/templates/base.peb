@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UniLeeds{% endblock %} · UniLeeds</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="topbar">
+  <a class="brand" href="/">Uni<span>Leeds</span></a>
+  {% if user is not null %}
+  <nav class="mainnav" aria-label="Main">
+    {% if user.student %}
+      <a href="/" {% if active == "home" %}aria-current="page"{% endif %}>Home</a>
+      <a href="/timetable" {% if active == "timetable" %}aria-current="page"{% endif %}>Timetable</a>
+      <a href="/rooms" {% if active == "rooms" %}aria-current="page"{% endif %}>Find a room</a>
+      <a href="/announcements" {% if active == "announcements" %}aria-current="page"{% endif %}>Announcements</a>
+      <a href="/guides" {% if active == "guides" %}aria-current="page"{% endif %}>Help</a>
+    {% elseif user.lecturer %}
+      <a href="/staff" {% if active == "staff" %}aria-current="page"{% endif %}>My teaching</a>
+      <a href="/staff/announcements/new" {% if active == "announce" %}aria-current="page"{% endif %}>Post announcement</a>
+      <a href="/rooms" {% if active == "rooms" %}aria-current="page"{% endif %}>Find a room</a>
+      <a href="/guides" {% if active == "guides" %}aria-current="page"{% endif %}>Help</a>
+    {% elseif user.itStaff %}
+      <a href="/it" {% if active == "it" %}aria-current="page"{% endif %}>Dashboard</a>
+      <a href="/it/alerts/new" {% if active == "it-alert" %}aria-current="page"{% endif %}>Post alert</a>
+      <a href="/it/guides/new" {% if active == "it-guide" %}aria-current="page"{% endif %}>Write guide</a>
+      <a href="/guides" {% if active == "guides" %}aria-current="page"{% endif %}>Help guides</a>
+    {% endif %}
+  </nav>
+  <div class="who">
+    <span>{{ user.name }} · {{ user.roleLabel }}</span>
+    <a href="/logout">Sign out</a>
+  </div>
+  {% endif %}
+</header>
+{% block banner %}{% endblock %}
+<main id="main" class="page">
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

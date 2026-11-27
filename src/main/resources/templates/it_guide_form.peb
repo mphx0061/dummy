@@ -1,0 +1,23 @@
+{% extends "base.peb" %}
+{% block title %}Write a help guide{% endblock %}
+{% block content %}
+<p><a href="/it">← Dashboard</a></p>
+<section class="card narrow">
+  <h1>Write a help guide</h1>
+  {% include "errors.peb" %}
+  <form method="post" action="/it/guides" class="stack">
+    <label for="title">Guide title</label>
+    <input id="title" name="title" value="{{ form.title }}" placeholder="e.g. How to connect to eduroam Wi-Fi" required>
+    <label for="category">Category</label>
+    <select id="category" name="category">{% for c in categories %}<option {% if form.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+    <label for="summary">Short summary</label>
+    <input id="summary" name="summary" value="{{ form.summary }}" maxlength="200" placeholder="One line shown in the guide list">
+    <label for="steps">Steps (one per line)</label>
+    <textarea id="steps" name="steps" rows="8" required placeholder="Open Settings and choose Wi-Fi&#10;Select eduroam&#10;Sign in with your university username">{{ form.steps }}</textarea>
+    <div class="row-actions">
+      <button class="btn" type="submit">Publish guide</button>
+      <a class="btn secondary" href="/it">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

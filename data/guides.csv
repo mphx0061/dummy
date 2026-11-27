@@ -1,0 +1,3 @@
+id,title,category,summary,steps
+g1,Connect to eduroam Wi-Fi,Wi-Fi,Get your laptop or phone on the university Wi-Fi.,"Open your Wi-Fi settings and choose eduroam | Enter your university username followed by @leeds.ac.uk | Enter your university password | If asked about a certificate, choose Trust or Connect"
+g2,Set up multi-factor authentication (MFA),Sign-in,Set up MFA so you can sign in to university services.,"Install the Microsoft Authenticator app on your phone | Sign in to your university account on a computer | Choose Set up MFA and scan the QR code with the app | Approve the test notification on your phone"

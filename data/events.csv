@@ -1,0 +1,4 @@
+id,userId,title,tag,colour,day,start,end
+e1,s1,Café shift,Work,#F59E0B,MONDAY,17:00,19:00
+e2,s1,School run,Childcare,#10B981,TUESDAY,08:00,09:00
+e3,s1,Café shift,Work,#F59E0B,THURSDAY,10:00,12:00

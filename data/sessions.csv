@@ -1,0 +1,11 @@
+id,moduleCode,moduleName,type,day,start,end,roomCode,lecturerId,changed,previous,note
+1,COMP2850,Human-Computer Interaction,Lecture,MONDAY,09:00,10:00,RS-LT17,l1,false,,
+2,COMP2711,Algorithms and Data Structures,Lecture,MONDAY,11:00,12:00,BRAGG-LT,l2,false,,
+3,COMP2811,User Interfaces,Lab,MONDAY,14:00,16:00,EC-LAB2,l1,false,,
+4,COMP2211,Operating Systems,Lecture,TUESDAY,10:00,11:00,RS-LT17,l2,false,,
+5,COMP2850,Human-Computer Interaction,Seminar,TUESDAY,13:00,14:00,PARK-B10,l1,false,,
+6,COMP2711,Algorithms and Data Structures,Tutorial,WEDNESDAY,10:00,11:00,EC-2.11,l2,false,,
+7,COMP2811,User Interfaces,Lecture,WEDNESDAY,14:00,15:00,BRAGG-LT,l1,false,,
+8,COMP2211,Operating Systems,Lab,THURSDAY,09:00,11:00,EC-LAB2,l2,true,"Thu 09:00–11:00, EC-2.11",Room swapped to the larger lab
+9,COMP2850,Human-Computer Interaction,Lecture,THURSDAY,15:00,16:00,RS-LT17,l1,false,,
+10,COMP2711,Algorithms and Data Structures,Lecture,FRIDAY,10:00,11:00,BRAGG-LT,l2,false,,

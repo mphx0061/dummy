@@ -1,0 +1,46 @@
+{% extends "base.peb" %}
+{% block title %}Change a session{% endblock %}
+{% block content %}
+<p><a href="/staff">← My teaching</a></p>
+<div class="grid-2">
+  <section class="card">
+    <h1>Change this session</h1>
+    <p class="current-box">Currently: <strong>{{ session.moduleCode }} {{ session.type }} · {{ session.dayName }} {{ session.timeText }} · {{ currentRoom.name }}, {{ currentRoom.signName }}</strong></p>
+    {% include "errors.peb" %}
+    <form method="post" action="/staff/sessions/{{ session.id }}" class="stack">
+      <div class="grid-3">
+        <div>
+          <label for="day">Day</label>
+          <select id="day" name="day">{% for d in days %}<option value="{{ d.value }}" {% if form.day == d.value %}selected{% endif %}>{{ d.label }}</option>{% endfor %}</select>
+        </div>
+        <div>
+          <label for="start">Start</label>
+          <input id="start" name="start" type="time" value="{{ form.start }}" required>
+        </div>
+        <div>
+          <label for="end">End</label>
+          <input id="end" name="end" type="time" value="{{ form.end }}" required>
+        </div>
+      </div>
+      <label for="room">Room</label>
+      <select id="room" name="room">
+        {% for r in rooms %}<option value="{{ r.code }}" {% if form.room == r.code %}selected{% endif %}>{{ r.code }} · {{ r.name }}, {{ r.signName }}</option>{% endfor %}
+      </select>
+      <p class="muted small">If the room is already booked at the new time, you'll be told before anything is saved.</p>
+      <label for="note">Note to students (optional)</label>
+      <textarea id="note" name="note" rows="3" maxlength="200" placeholder="e.g. Moved to a bigger room">{{ form.note }}</textarea>
+      <div class="row-actions">
+        <button class="btn" type="submit">Save and notify students</button>
+        <a class="btn secondary" href="/staff">Cancel</a>
+      </div>
+    </form>
+  </section>
+  <aside class="card preview">
+    <p class="eyebrow">What students will see</p>
+    <span class="tag changed">Changed</span>
+    <p><strong>{{ session.moduleCode }} {{ session.type }}</strong></p>
+    <p>Was {{ session.dayShort }} {{ session.timeText }}, {{ session.roomCode }} · now shows the new day, time and room.</p>
+    <p class="muted small">It appears on their home page under “Changes to your timetable” and is highlighted on their week view.</p>
+  </aside>
+</div>
+{% endblock %}

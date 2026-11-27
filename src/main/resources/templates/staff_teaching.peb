@@ -1,0 +1,31 @@
+{% extends "base.peb" %}
+{% block title %}My teaching{% endblock %}
+{% block content %}
+<div class="title-row">
+  <h1>My teaching</h1>
+  <a class="btn secondary" href="/staff/announcements/new">Post a module announcement</a>
+</div>
+{% if saved %}<p class="flash" role="status">Change saved. Enrolled students now see it marked as Changed on their home page and timetable.</p>{% endif %}
+{% if posted %}<p class="flash" role="status">Announcement posted. Students on the module will see it when they next open the app.</p>{% endif %}
+<section class="card">
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Module</th><th scope="col">Type</th><th scope="col">When</th><th scope="col">Room</th><th scope="col">Student rating</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td><strong>{{ row.session.moduleCode }}</strong><br><span class="muted small">{{ row.session.moduleName }}</span></td>
+        <td>{{ row.session.type }}</td>
+        <td>{{ row.session.dayName }} {{ row.session.timeText }}{% if row.session.changed %} <span class="tag changed">Changed</span>{% endif %}</td>
+        <td>{{ row.roomName }}</td>
+        <td>{{ row.averageRating }}</td>
+        <td><a href="/staff/sessions/{{ row.session.id }}">Change time or room</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">You have no timetabled sessions.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

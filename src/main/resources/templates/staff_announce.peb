@@ -1,0 +1,21 @@
+{% extends "base.peb" %}
+{% block title %}Post an announcement{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Post a module announcement</h1>
+  <p class="muted">Students on the module see new announcements pop up when they next open the app.</p>
+  {% include "errors.peb" %}
+  <form method="post" action="/staff/announcements" class="stack">
+    <label for="module">Module</label>
+    <select id="module" name="module">{% for m in modules %}<option value="{{ m.code }}" {% if form.module == m.code %}selected{% endif %}>{{ m.code }} · {{ m.name }}</option>{% endfor %}</select>
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ form.title }}" maxlength="100" required>
+    <label for="body">Announcement</label>
+    <textarea id="body" name="body" rows="6" maxlength="2000" required>{{ form.body }}</textarea>
+    <div class="row-actions">
+      <button class="btn" type="submit">Post announcement</button>
+      <a class="btn secondary" href="/staff">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

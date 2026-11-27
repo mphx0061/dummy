@@ -1,0 +1,17 @@
+{% extends "base.peb" %}
+{% block title %}Help guides{% endblock %}
+{% block content %}
+<h1>Help guides</h1>
+<p class="muted">Step-by-step fixes for common IT problems, written by IT Services.</p>
+<div class="grid-2">
+{% for g in guides %}
+  <a class="card result" href="/guides/{{ g.id }}">
+    <span class="tag">{{ g.category }}</span>
+    <strong>{{ g.title }}</strong>
+    <span class="muted">{{ g.summary }}</span>
+  </a>
+{% else %}
+  <p class="muted">No guides yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

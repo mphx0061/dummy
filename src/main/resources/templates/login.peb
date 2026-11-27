@@ -1,0 +1,17 @@
+{% extends "base.peb" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Sign in</h1>
+  <p class="muted">Demo sign-in: choose who you want to be. (A real university login is out of scope for this project.)</p>
+  <form method="post" action="/login" class="stack">
+    <label for="userId">User</label>
+    <select id="userId" name="userId" required>
+      <optgroup label="Students">{% for u in students %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</optgroup>
+      <optgroup label="Lecturers">{% for u in lecturers %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</optgroup>
+      <optgroup label="IT Services">{% for u in itStaff %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</optgroup>
+    </select>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.peb" %}
+{% block title %}Home{% endblock %}
+
+{% block banner %}
+{% for a in alerts %}
+<div class="alert-banner sev-{{ a.severity | lower }}" role="status">
+  <strong>{{ a.severity }}: {{ a.title }}</strong>
+  <span>{{ a.message }}</span>
+  <span class="muted small">Posted by IT Services · {{ a.postedText }}</span>
+  {% if a.hasGuide %}<a href="/guides/{{ a.guideId }}">View help guide</a>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}
+
+{% block content %}
+{% if showPopup %}
+<div class="overlay">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="popup-title">New from your modules</h2>
+        <p class="muted">{{ unread | length }} unread announcement{% if (unread | length) != 1 %}s{% endif %} · from Minerva</p>
+      </div>
+      <a class="icon-btn" href="/?popup=hide" aria-label="Close">×</a>
+    </div>
+    {% for n in unread %}
+    <article class="announcement unread">
+      <p class="meta"><span class="tag">{{ n.moduleCode }}</span> {{ n.author }} · {{ n.postedText }}</p>
+      <h3>{{ n.title }}</h3>
+      <p>{{ n.preview }}</p>
+    </article>
+    {% endfor %}
+    <div class="row-actions">
+      <form method="post" action="/announcements/read-all"><button class="btn secondary" type="submit">Mark all as read</button></form>
+      <a class="btn" href="/?popup=hide">Continue to home</a>
+    </div>
+  </section>
+</div>
+{% endif %}
+
+<h1>Hello, {{ user.name }}</h1>
+
+<section class="card tabs-card" aria-label="Current and next class">
+  <div class="tabs" role="tablist">
+    <a role="tab" href="/?tab=now&amp;popup=hide" aria-selected="{% if tab == "now" %}true{% else %}false{% endif %}">Now</a>
+    <a role="tab" href="/?tab=next&amp;popup=hide" aria-selected="{% if tab == "next" %}true{% else %}false{% endif %}">Next</a>
+  </div>
+  <div class="tab-panel" role="tabpanel">
+    {% if tab == "now" %}
+      {% if current is not null %}
+        <p class="eyebrow"><span class="live-dot"></span> Happening now · ends in {{ current.minutesLeft }} min</p>
+        <h2 class="big">{{ current.session.moduleName }}</h2>
+        <p>{{ current.session.moduleCode }} · {{ current.session.type }} · {{ current.session.timeText }}</p>
+        <p><strong>{{ current.room.name }}</strong> · {{ current.room.signName }}{% if current.room.floor is not empty %} · {{ current.room.floor }}{% endif %}</p>
+        <div class="progress" role="progressbar" aria-valuenow="{{ current.progress }}" aria-valuemin="0" aria-valuemax="100" aria-label="How far through the class"><span style="width: {{ current.progress }}%"></span></div>
+        <p class="row-actions"><a class="btn" href="/rooms?room={{ current.session.roomCode }}">Directions to room</a></p>
+      {% else %}
+        <p class="eyebrow">No class right now</p>
+        {% if next is not null %}
+          <h2 class="big">Next: {{ next.session.moduleName }}</h2>
+          <p>{{ next.startsText }} · {{ next.room.name }}, {{ next.room.signName }}</p>
+          <p class="row-actions"><a class="btn" href="/rooms?room={{ next.session.roomCode }}">Walking directions</a></p>
+        {% else %}
+          <p>You have no classes on your timetable.</p>
+        {% endif %}
+      {% endif %}
+    {% else %}
+      {% if next is not null %}
+        <p class="eyebrow">Next class · {{ next.startsText }}</p>
+        <h2 class="big">{{ next.session.moduleName }}</h2>
+        <p>{{ next.session.moduleCode }} · {{ next.session.type }} · {{ next.session.dayName }} {{ next.session.timeText }}</p>
+        <p><strong>{{ next.room.name }}</strong> · {{ next.room.signName }}</p>
+        {% if next.session.changed %}<p><span class="tag changed">Changed</span> Was {{ next.session.previous }}</p>{% endif %}
+        <p class="row-actions"><a class="btn" href="/rooms?room={{ next.session.roomCode }}">Walking directions</a></p>
+      {% else %}
+        <p>You have no upcoming classes.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Today · {{ todayName }}</h2>
+    {% for row in today %}
+      <div class="list-row {% if row.current %}is-current{% endif %} {% if row.finished %}is-done{% endif %}">
+        <span class="time">{{ row.session.timeText }}</span>
+        <span class="grow">{{ row.session.moduleCode }} {{ row.session.type }} · {{ row.room.name }}, {{ row.room.signName }}</span>
+        {% if row.current %}<span class="tag">Now</span>{% endif %}
+        {% if row.session.changed %}<span class="tag changed">Changed</span>{% endif %}
+      </div>
+    {% else %}
+      <p class="muted">No classes today.</p>
+    {% endfor %}
+    <p><a href="/timetable">See my whole week</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Changes to your timetable</h2>
+    {% for s in changes %}
+      <div class="change">
+        <span class="tag changed">Changed</span>
+        <p><strong>{{ s.moduleCode }} {{ s.type }}</strong></p>
+        <p>Was {{ s.previous }} · now <strong>{{ s.dayShort }} {{ s.timeText }}, {{ s.roomCode }}</strong></p>
+        {% if s.note is not empty %}<p class="muted">{{ s.note }}</p>{% endif %}
+      </div>
+    {% else %}
+      <p class="muted">No changes to your classes.</p>
+    {% endfor %}
+  </section>
+</div>
+
+{% if rate is not null %}
+<section class="card">
+  <h2>Rate your last lecture</h2>
+  {% if rated %}<p class="flash" role="status">Thanks, your rating was saved.</p>{% endif %}
+  <form method="post" action="/ratings" class="stars-form">
+    <input type="hidden" name="sessionId" value="{{ rate.session.id }}">
+    <fieldset>
+      <legend>{{ rate.session.moduleCode }} {{ rate.session.type }} · {{ rate.session.timeText }}</legend>
+      <div class="stars">
+        {% for n in starOptions %}
+          <input type="radio" id="star{{ n }}" name="stars" value="{{ n }}" {% if rate.stars == n %}checked{% endif %} required>
+          <label for="star{{ n }}">{{ n }} ★</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <button class="btn secondary" type="submit">Send rating</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

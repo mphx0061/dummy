@@ -1,0 +1,17 @@
+{% extends "base.peb" %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<div class="title-row">
+  <h1>Module announcements</h1>
+  <form method="post" action="/announcements/read-all"><input type="hidden" name="back" value="announcements"><button class="btn secondary" type="submit">Mark all as read</button></form>
+</div>
+{% for item in items %}
+  <article class="card announcement {% if item.unread %}unread{% endif %}">
+    <p class="meta"><span class="tag">{{ item.a.moduleCode }}</span> {{ item.a.author }} · {{ item.a.postedText }} {% if item.unread %}<strong>· New</strong>{% endif %}</p>
+    <h2>{{ item.a.title }}</h2>
+    <p>{{ item.a.body }}</p>
+  </article>
+{% else %}
+  <p class="muted">No announcements from your modules yet.</p>
+{% endfor %}
+{% endblock %}
